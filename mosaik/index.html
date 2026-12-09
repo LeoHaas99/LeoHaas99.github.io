@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6ef">
+    <title>Mosaik – Rechteckrätsel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="puzzles.js"></script>
+    <script defer src="game.js"></script>
+</head>
+<body>
+<main>
+    <nav><a href="../">← Startseite</a></nav>
+    <header class="masthead">
+        <div><h1>Mosaik<span>.</span></h1><p>Ein Gitter, lauter Rechtecke. Wie teilst du es auf?</p></div>
+        <div class="cover-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </header>
+    <div class="toolbar">
+        <div class="levels" role="group" aria-label="Schwierigkeit">
+            <button data-columns="7" aria-pressed="true">Leicht</button>
+            <button data-columns="9" aria-pressed="false">Mittel</button>
+            <button data-columns="12" aria-pressed="false">Schwer</button>
+        </div>
+        <button id="new-game" class="action"><span aria-hidden="true">↻</span> Neues Rätsel</button>
+    </div>
+    <div class="workspace">
+        <section class="play" aria-labelledby="board-title">
+            <div class="panel-heading"><h2 id="board-title">Spielfeld</h2><span id="dimensions"></span></div>
+            <div id="board" role="group" aria-label="Spielfeld" aria-describedby="controls"></div>
+            <div class="play-footer"><button class="action" id="undo" disabled><span aria-hidden="true">↶</span> Rückgängig</button>
+            <span id="status" role="status"></span></div>
+        </section>
+        <aside>
+            <section class="rules">
+                <h2>So geht’s</h2>
+                <p>Teile das ganze Gitter in Rechtecke. Jedes Rechteck enthält genau einen Hinweis. Eine Zahl gibt an, wie viele Felder hineingehören.</p>
+                <p>Ein <strong>?</strong> steht für eine verdeckte Zahl. Leite die Fläche aus den umliegenden Rechtecken ab. Wenn du das Rätsel löst, wird die Zahl sichtbar.</p>
+                <figure><div class="example" aria-hidden="true"><b>6</b><i></i><i></i><i></i><i></i><i></i></div>
+                <figcaption><strong>3 × 2 = 6</strong><br>Ein Rechteck mit sechs Feldern.</figcaption></figure>
+                <p id="controls">Ziehe von Ecke zu Ecke oder tippe beide Ecken an. Tippe auf ein fertiges Rechteck, um es zu entfernen.</p>
+                <details><summary>Mit der Tastatur spielen</summary><p>Bewege dich mit den Pfeiltasten. Setze beide Ecken mit Enter oder der Leertaste. Escape bricht die Auswahl ab.</p></details>
+            </section>
+            <section class="progress"><h2>Dein Fortschritt</h2>
+                <div class="progress-count"><strong id="covered">0</strong><span> / <span id="total"></span> Felder belegt</span></div>
+                <progress id="meter" value="0" max="56" aria-label="Belegte Felder"></progress>
+            </section>
+        </aside>
+    </div>
+</main>
+<dialog id="confirm-new" aria-labelledby="confirm-title">
+    <form method="dialog"><h2 id="confirm-title">Neues Rätsel starten?</h2><p>Dein Fortschritt in diesem Rätsel geht verloren.</p>
+        <div><button class="action" value="cancel" autofocus>Weiterspielen</button><button class="primary" value="new">Neues Rätsel</button></div>
+    </form>
+</dialog>
+</body>
+</html>
